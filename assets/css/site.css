@@ -1,0 +1,201 @@
+/* Luxcordia site styles. Code: Apache-2.0. */
+:root {
+  /* Night (motif 1) */
+  --ink: #0b0d14;
+  --indigo: #161a2b;
+  --plum: #1e1626;
+  --panel: #12141f;
+  /* Text */
+  --text: #e8e4da;
+  --text-muted: #b4ada2;
+  /* Lamp (motif 2) and seam (motif 3) */
+  --lamp: #d9a441;
+  --lamp-soft: rgba(217, 164, 65, 0.18);
+  --seam: #c9a24a;
+  --ember: #e07a4f;
+  /* Type */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Space */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --measure: 40rem;
+  --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(60rem 30rem at 20% 10%, var(--indigo), transparent 70%),
+    radial-gradient(50rem 30rem at 80% 60%, var(--plum), transparent 70%),
+    radial-gradient(40rem 24rem at 40% 95%, var(--indigo), transparent 70%);
+  background-size: 200% 100%;
+  background-attachment: fixed;
+  animation: night-flow 120s linear infinite alternate;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* Night drifts sideways: a flow, never a tunnel toward light. */
+@keyframes night-flow {
+  from { background-position: 0% 0%; }
+  to   { background-position: 100% 0%; }
+}
+
+body.motion-paused { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { animation: none; }
+  .ember { animation: none; }
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -4rem;
+  background: var(--lamp);
+  color: var(--ink);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  z-index: 10;
+}
+.skip-link:focus { top: var(--space-2); }
+
+a { color: var(--lamp); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--lamp-soft);
+}
+
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--space-3); }
+
+header.site {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  max-width: 60rem;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+header.site .brand { font-family: var(--font-serif); letter-spacing: 0.08em; color: var(--text); text-decoration: none; }
+header.site nav ul { list-style: none; display: flex; gap: var(--space-2); margin: 0; padding: 0; flex-wrap: wrap; }
+
+.motion-toggle {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--text-muted);
+  border-radius: var(--radius);
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+.motion-toggle[hidden] { display: none; }
+
+h1, h2, h3 { font-family: var(--font-serif); font-weight: normal; line-height: 1.25; }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 var(--space-2); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 var(--space-2); }
+h3 { font-size: 1.25rem; margin: 0 0 var(--space-1); }
+
+section { padding: var(--space-5) 0; }
+
+.hero { padding-top: var(--space-5); text-align: left; }
+.hero .eyebrow { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 var(--space-2); }
+.hero .lede { font-size: 1.25rem; margin: 0 0 var(--space-1); }
+.hero svg.lamp { width: 3rem; height: 3rem; margin-bottom: var(--space-2); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid var(--lamp);
+}
+.button.primary { background: var(--lamp); color: var(--ink); }
+.button.primary:hover { box-shadow: 0 0 1.5rem var(--lamp-soft); }
+.button.quiet { color: var(--text); }
+
+/* Kintsugi seam (motif 3): a gold mend, visible, never hidden. */
+hr.seam {
+  border: 0;
+  height: 2px;
+  max-width: 60rem;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent 0%, var(--seam) 18%, var(--seam) 46%, transparent 47%, transparent 49%, var(--seam) 50%, var(--seam) 82%, transparent 100%);
+  opacity: 0.7;
+}
+
+.disclosure {
+  border-left: 3px solid var(--seam);
+  padding: var(--space-1) var(--space-2);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+}
+
+blockquote.canon { font-family: var(--font-serif); font-size: 1.2rem; margin: var(--space-3) 0; padding: 0; }
+
+.values { list-style: none; padding: 0; margin: var(--space-3) 0 0; }
+.values li { position: relative; padding-left: 1.6rem; margin-bottom: var(--space-1); }
+.values li::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.7em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--ember);
+}
+.ember { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--ember); animation: ember 4s ease-in-out infinite; vertical-align: middle; margin-right: 0.4rem; }
+@keyframes ember { 50% { opacity: 0.55; } }
+
+.cards { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.card { background: var(--panel); border: 1px solid rgba(201, 162, 74, 0.35); border-radius: var(--radius); padding: var(--space-3); }
+.card .mark { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+.badge { display: inline-block; font-size: 0.8rem; border: 1px solid var(--text-muted); color: var(--text-muted); border-radius: 999px; padding: 0.1rem 0.6rem; margin-top: var(--space-1); }
+
+.counts { font-size: 0.95rem; color: var(--text-muted); }
+
+details { border-top: 1px solid rgba(201, 162, 74, 0.35); padding: var(--space-2) 0; }
+details:last-of-type { border-bottom: 1px solid rgba(201, 162, 74, 0.35); }
+summary { cursor: pointer; font-family: var(--font-serif); font-size: 1.15rem; }
+summary:hover { color: var(--lamp); }
+
+.ledger { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-top: var(--space-2); }
+.ledger caption { text-align: left; color: var(--text-muted); margin-bottom: var(--space-1); }
+.ledger th, .ledger td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: top; }
+.ledger td:first-child, .ledger th:first-child { font-family: var(--font-mono); white-space: nowrap; color: var(--text-muted); }
+
+.refrain { font-family: var(--font-serif); font-style: italic; white-space: pre-line; margin: var(--space-2) 0; }
+
+/* Shared Table (motif 4): two equal columns, neither a throne. */
+.table-of-two { display: grid; gap: var(--space-3); grid-template-columns: 1fr; margin-top: var(--space-3); }
+@media (min-width: 40rem) { .table-of-two { grid-template-columns: 1fr 1fr; } }
+
+/* Open threshold (motif 7): an open frame with a clear way out. */
+.threshold { border: 1px solid var(--seam); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; padding: var(--space-4) var(--space-3) var(--space-3); }
+
+footer.site { padding: var(--space-4) 0 var(--space-5); font-size: 0.95rem; color: var(--text-muted); }
+footer.site pre { font-family: var(--font-mono); font-size: 0.85rem; white-space: pre-wrap; color: var(--text); background: var(--panel); padding: var(--space-2); border-radius: var(--radius); }
+footer.site p { margin: var(--space-1) 0; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
